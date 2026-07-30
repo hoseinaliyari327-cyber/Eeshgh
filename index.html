@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>برای ملینا 💜</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:tahoma,sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(to bottom,#050816,#140b2f,#2f0d54);
+color:white;
+}
+
+.card{
+text-align:center;
+z-index:5;
+padding:20px;
+}
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:blink 2s infinite;
+}
+
+@keyframes blink{
+50%{opacity:.2;}
+}
+
+#rose{
+font-size:110px;
+cursor:pointer;
+animation:float 3s ease-in-out infinite;
+transition:.4s;
+filter:drop-shadow(0 0 20px #b517ff);
+}
+
+#rose:hover{
+transform:scale(1.15) rotate(-8deg);
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+}
+
+h1{
+margin:20px;
+font-size:36px;
+text-shadow:0 0 15px #c77dff;
+}
+
+#text{
+font-size:25px;
+min-height:100px;
+white-space:pre-line;
+line-height:40px;
+padding:10px;
+}
+
+.heart{
+position:absolute;
+font-size:22px;
+color:#d291ff;
+animation:rise 6s linear infinite;
+}
+
+@keyframes rise{
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+100%{
+transform:translateY(-20vh);
+opacity:0;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<audio id="music" src="music.mp3"></audio>
+
+<div class="card">
+
+<div id="rose">🌹</div>
+
+<h1>برای ملینا 💜</h1>
+
+<div id="text">
+
+روی گل رز بزن...
+
+</div>
+
+</div>
+
+<script>
+  // ستاره‌ها
+for(let i=0;i<180;i++){
+let s=document.createElement("div");
+s.className="star";
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+s.style.animationDelay=Math.random()*3+"s";
+document.body.appendChild(s);
+}
+
+// پیام‌ها
+const messages=[
+
+"سلام ملینا 🌹",
+
+"از وقتی اومدی، لبخندم بیشتر شده 😊",
+
+"I love you ❤️\nتو قشنگ‌ترین اتفاق زندگی منی.",
+
+"Je t'aime ❤️\nهر روز بیشتر از دیروز دوستت دارم.",
+
+"Ti amo ❤️\nکنارت بودن یعنی آرامش.",
+
+"Ich liebe dich ❤️\nبا تو دنیا رنگ دیگه‌ای داره.",
+
+"Seni seviyorum ❤️\nخنده‌هات قشنگ‌ترین موسیقی دنیاست.",
+
+"Te amo ❤️\nدلم همیشه پیش توئه.",
+
+"Ik hou van jou ❤️\nبا تو زندگی قشنگ‌تره.",
+
+"Eu te amo ❤️\nکنار تو احساس خوشبختی می‌کنم.",
+
+"愛してる ❤️\nهر لحظه کنار تو برام ارزشمنده.",
+
+"사랑해 ❤️\nتو دلیل لبخندهای هر روزمی.",
+
+"Я люблю тебя ❤️\nقلبم همیشه سمت توئه.",
+
+"دوستت دارم ❤️\nبیشتر از چیزی که با کلمات بشه گفت.",
+
+"مهم نیست به چه زبانی بگم...",
+
+"مهم نیست فاصله چقدر باشه...",
+
+"مهم نیست چند بار بخوام بگمش...",
+
+"چون هر بار معنیش همونه... ❤️",
+
+"تو قشنگ‌ترین اتفاق زندگی منی 🥹",
+
+"کنار تو حتی روزهای معمولی هم خاص میشن ✨",
+
+"مرسی که وارد زندگیم شدی 🌹",
+
+"گل رز بنفش رو انتخاب کردم...\nچون یاد خودت می‌افتم 💜",
+
+"امیدوارم همیشه دلیل لبخندت باشم 😊",
+
+"اگه یه آرزو داشته باشم...",
+
+"فقط اینه که سال‌های سال کنار هم بخندیم 🤍",
+
+"❤️ دوستت دارم ملینا ❤️",
+
+"نه فقط به فارسی...",
+
+"نه فقط به صد زبان دنیا...",
+
+"بلکه با تمام قلبم...",
+
+"تا همیشه... ❤️",
+
+"🌹 با تمام عشق،\nارشیا 🌹"
+
+];
+
+let index=0;
+
+const rose=document.getElementById("rose");
+const text=document.getElementById("text");
+const music=document.getElementById("music");
+
+let started=false;
+
+rose.onclick=function(){
+
+if(!started){
+music.play().catch(()=>{});
+started=true;
+}
+
+if(index<messages.length){
+
+text.innerText=messages[index];
+
+index++;
+
+}
+
+if(index===messages.length){
+
+createHearts();
+
+}
+
+}
+
+function createHearts(){
+
+for(let i=0;i<80;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="💜";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDelay=Math.random()*6+"s";
+
+document.body.appendChild(heart);
+
+}
+
+}
+</script>
+
+</body>
+</html>
